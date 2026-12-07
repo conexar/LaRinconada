@@ -113,9 +113,15 @@
       <div class="relative h-48 bg-brand-navy flex justify-center items-center overflow-hidden">
         <img src="https://i.postimg.cc/ncJ6qGHB/Screenshot-2026-10-28-at-14-49-03-unnamed-webp-(Imagen-WEBP-680-383-pixeles).png" 
              alt="La Rinconada Banner" 
+             referrerpolicy="no-referrer"
              class="w-full h-full object-cover"
              onerror="this.onerror=null; this.src='https://placehold.co/680x383/0B192C/FFFFFF?text=La+Rinconada';">
         <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-black/20"></div>
+        <!-- Quick Gallery Trigger Badge in Header -->
+        <button onclick="openGeneralGallery()" class="absolute top-3 right-3 z-20 bg-brand-navy/75 hover:bg-brand-copper text-white text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-md border border-white/20 shadow-md flex items-center gap-1.5 transition-all active:scale-95">
+          <i class="fas fa-images text-brand-copper"></i>
+          <span>Fotos del Lugar</span>
+        </button>
         <div class="absolute -bottom-10 w-full h-16 bg-brand-softGray rounded-t-[50%]"></div>
       </div>
 
@@ -126,8 +132,9 @@
           <div class="w-28 h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-brand-navy mx-auto relative flex justify-center items-center">
             <img src="https://i.postimg.cc/XqC4Xjct/logo.png" 
                  alt="La Rinconada Alojamiento" 
+                 referrerpolicy="no-referrer"
                  class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"
-                 onerror="this.src='https://placehold.co/300x300/0B192C/FFFFFF?text=La+Rinconada'">
+                 onerror="this.onerror=null; this.src='https://placehold.co/300x300/0B192C/FFFFFF?text=La+Rinconada';">
           </div>
           <div class="absolute bottom-1 right-1 bg-brand-copper text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md border-2 border-white">
             <i class="fas fa-home text-xs"></i>
@@ -213,6 +220,23 @@
           </button>
 
         </div>
+
+        <!-- General Property Gallery Banner Button -->
+        <button onclick="openGeneralGallery()" 
+                class="w-full mt-3 bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-between border border-brand-copper/20 group active:scale-[0.98]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i class="fas fa-photo-video text-lg"></i>
+            </div>
+            <div class="text-left">
+              <h4 class="text-xs font-bold text-brand-navy">Galería del Complejo</h4>
+              <p class="text-[11px] text-gray-500">Conoce nuestras instalaciones y entorno</p>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-brand-softGray text-brand-copper flex items-center justify-center group-hover:bg-brand-copper group-hover:text-white transition-colors">
+            <i class="fas fa-chevron-right text-xs"></i>
+          </div>
+        </button>
       </div>
 
       <!-- SECTION 4: SAVE CONTACT & QUICK WHATSAPP -->
@@ -769,6 +793,18 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
+    // 0. GENERAL COMPLEX GALLERY IMAGES (Fotos reales del complejo La Rinconada)
+    const generalGalleryImages = [
+      "https://lh3.googleusercontent.com/d/1i16tSfPP9BNea4oprQ_UskJOkdiPzq20",
+      "https://lh3.googleusercontent.com/d/1A7I3QBSViY8LeGMsjh9_yW2LHucVXBad",
+      "https://lh3.googleusercontent.com/d/11o1pd0pjRCn55TDJ7aR7174pHvySFDsc",
+      "https://lh3.googleusercontent.com/d/1Rld999WzkOELvHmLEf6xU2S3IogmJ2CN",
+      "https://lh3.googleusercontent.com/d/1469HzoOyuaXrk5Ln5ZZLhmnSFWZLnN1d",
+      "https://lh3.googleusercontent.com/d/1d6j47pnevbghRHw21pi5cZiEB2PjRyA7",
+      "https://lh3.googleusercontent.com/d/1W2vQPeRxWrYcSketMiRAAKWid7O13PA6",
+      "https://lh3.googleusercontent.com/d/1gcwMo4zkgEgcOTeHec3Tr9oC6g21-JKV"
+    ];
+
     // 1. DATA INVENTORY FOR 12 CABINS (Con arreglo 'images' para la galería de fotos)
     const cabinsData = [
       { 
@@ -1023,10 +1059,20 @@
         </div>
       `;
 
+      // Re-validate currently chosen dates with the newly selected cabin
       validateAndRenderDates();
     }
 
-    // 3B. CABIN PHOTO GALLERY CONTROLLER
+    // 3B. CABIN & GENERAL PHOTO GALLERY CONTROLLER
+    function openGeneralGallery() {
+      currentGalleryImages = generalGalleryImages;
+      currentGalleryIndex = 0;
+
+      document.getElementById('gallery-cabin-title').textContent = "Complejo La Rinconada";
+      renderGalleryView();
+      openModal('modal-gallery');
+    }
+
     function openCabinGallery(cabinId) {
       const cabin = cabinsData.find(c => c.id === cabinId);
       if (!cabin) return;
