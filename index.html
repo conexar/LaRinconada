@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>La Rinconada - Alojamiento Particular</title>
+  
+  <!-- Manifest for PWA -->
+  <link rel="manifest" href="data:application/manifest+json;utf8,{
+    %22short_name%22:%22LaRinconada%22,
+    %22name%22:%22La%20Rinconada%20Alojamiento%22,
+    %22start_url%22:%22.%22,
+    %22background_color%22:%22#0B192C%22,
+    %22theme_color%22:%22#0B192C%22,
+    %22display%22:%22standalone%22
+  }">
+  <meta name="theme-color" content="#0B192C">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0B192C',
+              darkNavy: '#060E1A',
+              copper: '#C87D55',
+              copperHover: '#B06842',
+              copperLight: '#FDF6F0',
+              softGray: '#F4F6F9'
+            }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0B192C;
+      color: #333333;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .serif-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C87D55;
+      border-radius: 4px;
+    }
+
+    /* Soft Glassmorphism Effects */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    
+    .glass-dark {
+      background: rgba(11, 25, 44, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Custom Transitions */
+    .modal-backdrop {
+      transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    }
+    .modal-content {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease-in-out;
+    }
+
+    /* Pulse animation for active dates */
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .pulse-subtle {
+      animation: pulse-subtle 2s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex justify-center items-start md:items-center p-0 sm:p-4 bg-brand-navy">
+
+  <!-- Main Card Container (Mobile Shell) -->
+  <main class="w-full max-w-md bg-brand-softGray min-h-screen sm:min-h-0 sm:rounded-3xl shadow-2xl overflow-hidden relative pb-12 flex flex-col justify-between">
+    
+    <div>
+      <!-- HEADER BANNER WITH IMAGE BACKGROUND -->
+      <div class="relative h-48 bg-brand-navy flex justify-center items-center overflow-hidden">
+        <img src="https://i.postimg.cc/ncJ6qGHB/Screenshot-2026-10-28-at-14-49-03-unnamed-webp-(Imagen-WEBP-680-383-pixeles).png" 
+             alt="La Rinconada Banner" 
+             class="w-full h-full object-cover"
+             onerror="this.onerror=null; this.src='https://placehold.co/680x383/0B192C/FFFFFF?text=La+Rinconada';">
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-black/20"></div>
+        <div class="absolute -bottom-10 w-full h-16 bg-brand-softGray rounded-t-[50%]"></div>
+      </div>
+
+      <!-- SECTION 1: PROFILE HEADER -->
+      <div class="relative px-6 text-center -mt-20 z-10">
+        <!-- Circular Profile Picture -->
+        <div class="relative inline-block group">
+          <div class="w-28 h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-brand-navy mx-auto relative flex justify-center items-center">
+            <img src="https://i.postimg.cc/XqC4Xjct/logo.png" 
+                 alt="La Rinconada Alojamiento" 
+                 class="w-full h-full object-cover transition transform duration-500 group-hover:scale-110"
+                 onerror="this.src='https://placehold.co/300x300/0B192C/FFFFFF?text=La+Rinconada'">
+          </div>
+          <div class="absolute bottom-1 right-1 bg-brand-copper text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md border-2 border-white">
+            <i class="fas fa-home text-xs"></i>
+          </div>
+        </div>
+
+        <!-- Name & Profession -->
+        <h1 class="text-2xl font-bold text-brand-navy mt-3 tracking-wide serif-font">La Rinconada</h1>
+        <p class="text-brand-copper font-medium text-xs uppercase tracking-widest mt-0.5">Alojamiento Particular • Barra do Chui</p>
+
+        <!-- Short Bio -->
+        <p class="text-gray-600 text-sm mt-3 px-2 italic font-light leading-relaxed">
+          "Encuentro el hogar que estás buscando."
+        </p>
+      </div>
+
+      <!-- SECTION 2: MAIN ACTION BUTTONS -->
+      <div class="px-6 mt-6 space-y-3">
+        <button onclick="openModal('modal-booking')" 
+                class="w-full py-3.5 px-4 bg-brand-copper hover:bg-brand-copperHover text-white font-semibold rounded-2xl shadow-lg shadow-brand-copper/30 transition-all duration-300 flex items-center justify-center gap-3 active:scale-[0.98]">
+          <i class="fas fa-calendar-check text-lg"></i>
+          <span>Reservar Cabaña</span>
+        </button>
+        
+        <a href="tel:+59899380370" 
+           class="w-full py-3.5 px-4 bg-brand-navy hover:bg-brand-darkNavy text-white font-semibold rounded-2xl shadow-md transition-all duration-300 flex items-center justify-center gap-3 active:scale-[0.98]">
+          <i class="fas fa-phone-alt text-lg text-brand-copper"></i>
+          <span>Llamar Directamente</span>
+        </a>
+      </div>
+
+      <!-- SECTION 3: INTERACTIVE GRID MODULES -->
+      <div class="px-6 mt-8">
+        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 text-center">Información y Servicios</p>
+        <div class="grid grid-cols-3 gap-3">
+          
+          <!-- Modal Trigger: Servicios -->
+          <button onclick="openModal('modal-services')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-concierge-bell text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Servicios</span>
+          </button>
+
+          <!-- Modal Trigger: Horario -->
+          <button onclick="openModal('modal-schedule')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-clock text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Horario</span>
+          </button>
+
+          <!-- Modal Trigger: QR Code -->
+          <button onclick="openModal('modal-qr')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-qrcode text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Código QR</span>
+          </button>
+
+          <!-- Modal Trigger: Ubicación -->
+          <button onclick="openModal('modal-location')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-map-marker-alt text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Ubicación</span>
+          </button>
+
+          <!-- Modal Trigger: Redes Sociales -->
+          <button onclick="openModal('modal-social')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-copperLight text-brand-copper flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-share-alt text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Redes</span>
+          </button>
+
+          <!-- Modal Trigger: PWA Install -->
+          <button onclick="openModal('modal-pwa')" class="bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center border border-gray-100 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+              <i class="fas fa-mobile-alt text-lg"></i>
+            </div>
+            <span class="text-xs font-medium text-gray-700">Instalar App</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- SECTION 4: SAVE CONTACT & QUICK WHATSAPP -->
+      <div class="px-6 mt-6 space-y-3">
+        <button onclick="downloadVCard()" 
+                class="w-full py-3 bg-white border border-brand-copper/30 text-brand-navy font-semibold rounded-2xl shadow-sm hover:bg-brand-copperLight transition-all flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+          <i class="fas fa-user-plus text-brand-copper"></i>
+          <span>Guardar Contacto en Agenda</span>
+        </button>
+
+        <a href="https://wa.me/59899380370" target="_blank" rel="noopener noreferrer"
+           class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+          <i class="fab fa-whatsapp text-lg"></i>
+          <span>Contacto WhatsApp Directo</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-8 text-center text-xs text-gray-400 px-6">
+      <p>
+        © <span id="current-year"></span> La Rinconada - Barra do Chui
+        <button onclick="openModal('modal-admin-login')" title="Acceso Administrador" class="ml-1.5 text-gray-300 hover:text-brand-copper transition-colors">
+          <i class="fas fa-lock text-[10px]"></i>
+        </button>
+      </p>
+      <p class="mt-1 text-[10px]">Santa Vitória do Palmar - RS, Brasil</p>
+    </footer>
+  </main>
+
+  <!-- ==================== MODALS CONTAINER ==================== -->
+
+  <!-- MODAL: SERVICIOS -->
+  <div id="modal-services" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-services')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 bg-brand-copperLight text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+          <i class="fas fa-concierge-bell"></i>
+        </div>
+        <h3 class="text-xl font-bold text-brand-navy serif-font">Nuestros Servicios</h3>
+        <p class="text-xs text-gray-500">Todo para tu mejor estancia</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-softGray">
+          <div class="w-9 h-9 bg-brand-copper text-white rounded-lg flex items-center justify-center text-sm">
+            <i class="fas fa-home"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-brand-navy">Alquiler de Cabañas</h4>
+            <p class="text-xs text-gray-500">12 Unidades totalmente equipadas</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-softGray">
+          <div class="w-9 h-9 bg-brand-copper text-white rounded-lg flex items-center justify-center text-sm">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-brand-navy">Conexión WiFi</h4>
+            <p class="text-xs text-gray-500">Internet de alta velocidad en el complejo</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-brand-softGray">
+          <div class="w-9 h-9 bg-brand-copper text-white rounded-lg flex items-center justify-center text-sm">
+            <i class="fas fa-car"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-brand-navy">Estacionamiento Privado</h4>
+            <p class="text-xs text-gray-500">Seguridad dentro del alojamiento</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-services'); openModal('modal-booking');" 
+              class="w-full mt-5 py-3 bg-brand-copper text-white rounded-xl font-semibold text-sm hover:bg-brand-copperHover transition-colors">
+        Ver Disponibilidad y Reservar
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: HORARIO -->
+  <div id="modal-schedule" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-schedule')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 bg-brand-copperLight text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3 class="text-xl font-bold text-brand-navy serif-font">Horario de Atención</h3>
+        <p class="text-xs text-gray-500">Recepción y Consultas</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex justify-between items-center p-3 rounded-xl bg-brand-softGray">
+          <span class="text-xs font-semibold text-brand-navy">Lunes a Viernes</span>
+          <span class="text-xs font-bold text-brand-copper bg-white px-2.5 py-1 rounded-lg shadow-sm">09:00 - 19:00 hs</span>
+        </div>
+        <div class="flex justify-between items-center p-3 rounded-xl bg-brand-softGray">
+          <span class="text-xs font-semibold text-brand-navy">Sábados</span>
+          <span class="text-xs font-bold text-brand-copper bg-white px-2.5 py-1 rounded-lg shadow-sm">10:00 - 14:00 hs</span>
+        </div>
+        <div class="flex justify-between items-center p-3 rounded-xl bg-brand-softGray">
+          <span class="text-xs font-semibold text-brand-navy">Domingos</span>
+          <span class="text-xs text-gray-400 bg-gray-200 px-2.5 py-1 rounded-lg">Cerrado</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-gray-400 text-center mt-4">
+        * Para check-in/check-out fuera de horario, contáctenos por WhatsApp.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: CÓDIGO QR -->
+  <div id="modal-qr" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative text-center">
+      <button onclick="closeModal('modal-qr')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="w-12 h-12 bg-brand-copperLight text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+        <i class="fas fa-qrcode"></i>
+      </div>
+      <h3 class="text-xl font-bold text-brand-navy serif-font">Código QR Contacto</h3>
+      <p class="text-xs text-gray-500 mb-4">Escanea para compartir esta tarjeta</p>
+
+      <!-- Dynamic Generated QR Image -->
+      <div class="bg-white p-3 rounded-2xl shadow-inner border border-gray-200 inline-block mb-4">
+        <img id="qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://larinconada.br&color=0B192C" 
+             alt="Código QR" class="w-44 h-44 rounded-lg">
+      </div>
+
+      <p class="text-xs text-gray-500 mb-2">Escanea desde otro teléfono para guardar los datos al instante.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: UBICACIÓN -->
+  <div id="modal-location" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-location')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 bg-brand-copperLight text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3 class="text-xl font-bold text-brand-navy serif-font">Nuestra Ubicación</h3>
+        <p class="text-xs text-gray-500">Barra do Chui, Brasil</p>
+      </div>
+
+      <div class="bg-brand-softGray p-3 rounded-2xl mb-4 text-xs text-gray-700 leading-relaxed border border-gray-200">
+        <p class="font-bold text-brand-navy mb-1"><i class="fas fa-compass text-brand-copper mr-1"></i> Dirección Exacta:</p>
+        <p>Rua 42, número 58 - Alvorada</p>
+        <p>Santa Vitória do Palmar - RS</p>
+        <p>CEP: 96230-000, Brasil</p>
+        <p class="text-[10px] text-gray-500 mt-1.5 font-mono"><i class="fas fa-map-pin text-brand-copper mr-1"></i>33°43'47.8"S 53°22'02.3"W</p>
+      </div>
+
+      <!-- Google Maps Embed Placeholder/Link -->
+      <a href="https://www.google.com/maps/place/33%C2%B043'47.8%22S+53%C2%B022'02.3%22W/@-33.7299593,-53.3672886,215m/data=!3m1!1e3!4m4!3m3!8m2!3d-33.7299377!4d-53.3672954?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"
+         class="w-full py-3 bg-brand-navy text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 hover:bg-brand-darkNavy transition-colors shadow-md">
+        <i class="fas fa-directions text-brand-copper"></i>
+        <span>Abrir en Google Maps</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL: REDES SOCIALES -->
+  <div id="modal-social" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-social')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 bg-brand-copperLight text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+          <i class="fas fa-share-alt"></i>
+        </div>
+        <h3 class="text-xl font-bold text-brand-navy serif-font">Síguenos en Redes</h3>
+        <p class="text-xs text-gray-500">Conéctate con nosotros</p>
+      </div>
+
+      <div class="space-y-3">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
+           class="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium text-sm shadow-md hover:opacity-95 transition-opacity">
+          <i class="fab fa-instagram text-xl"></i>
+          <span>Instagram Oficial</span>
+        </a>
+
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" 
+           class="flex items-center gap-3 p-3 rounded-2xl bg-blue-600 text-white font-medium text-sm shadow-md hover:opacity-95 transition-opacity">
+          <i class="fab fa-facebook text-xl"></i>
+          <span>Página de Facebook</span>
+        </a>
+
+        <a href="https://wa.me/59899380370" target="_blank" rel="noopener noreferrer" 
+           class="flex items-center gap-3 p-3 rounded-2xl bg-emerald-600 text-white font-medium text-sm shadow-md hover:opacity-95 transition-opacity">
+          <i class="fab fa-whatsapp text-xl"></i>
+          <span>WhatsApp Chat</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR A PANTALLA DE INICIO (PWA) -->
+  <div id="modal-pwa" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/70 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-pwa')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 bg-brand-navy text-white rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3 class="text-xl font-bold text-brand-navy serif-font">Instalar como App</h3>
+        <p class="text-xs text-gray-500">Accede directamente desde tu pantalla de inicio</p>
+      </div>
+
+      <!-- Tabs iOS / Android -->
+      <div class="flex border-b border-gray-200 mb-4">
+        <button id="tab-btn-ios" onclick="switchPwaTab('ios')" class="flex-1 py-2 text-xs font-bold text-brand-copper border-b-2 border-brand-copper">
+          <i class="fab fa-apple mr-1"></i> iPhone / iPad
+        </button>
+        <button id="tab-btn-android" onclick="switchPwaTab('android')" class="flex-1 py-2 text-xs font-bold text-gray-400 border-b-2 border-transparent">
+          <i class="fab fa-android mr-1"></i> Android
+        </button>
+      </div>
+
+      <!-- iOS Instructions -->
+      <div id="pwa-ios-instructions" class="space-y-3 text-xs text-gray-600">
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">1</div>
+          <p>Abre esta página web desde el navegador <strong class="text-brand-navy">Safari</strong>.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">2</div>
+          <p>Toca el botón <strong class="text-brand-navy">Compartir</strong> <i class="fas fa-share-square text-blue-500"></i> en la barra inferior.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">3</div>
+          <p>Desplázate hacia abajo y selecciona <strong class="text-brand-navy">"Agregar a inicio"</strong> <i class="far fa-plus-square"></i>.</p>
+        </div>
+      </div>
+
+      <!-- Android Instructions -->
+      <div id="pwa-android-instructions" class="space-y-3 text-xs text-gray-600 hidden">
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">1</div>
+          <p>Abre el menú de opciones tocando los <strong class="text-brand-navy">tres puntos</strong> <i class="fas fa-ellipsis-v"></i> superior derecha en Chrome.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">2</div>
+          <p>Selecciona <strong class="text-brand-navy">"Agregar a la pantalla principal"</strong> o "Instalar aplicación".</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-brand-copperLight text-brand-copper flex items-center justify-center font-bold text-xs shrink-0">3</div>
+          <p>Confirma tocando en <strong class="text-brand-navy">Agregar</strong>.</p>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-pwa')" class="w-full mt-5 py-2.5 bg-gray-100 text-gray-700 font-semibold rounded-xl text-xs hover:bg-gray-200">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SYSTEM DE RESERVAS (12 CABAÑAS) ==================== -->
+  <div id="modal-booking" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/80 backdrop-blur-md opacity-0 invisible flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="modal-content bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="bg-brand-navy text-white p-5 relative shrink-0">
+        <button onclick="closeModal('modal-booking')" class="absolute top-4 right-4 text-white/70 hover:text-white w-8 h-8 rounded-full flex items-center justify-center bg-white/10">
+          <i class="fas fa-times"></i>
+        </button>
+        <span class="text-[10px] uppercase font-bold tracking-widest text-brand-copper bg-brand-copper/20 px-2 py-0.5 rounded-full">Sistema Interactivo</span>
+        <h3 class="text-xl font-bold serif-font mt-1">Reserva de Cabañas</h3>
+        <p class="text-xs text-gray-300">Selecciona tu cabaña y las fechas de alojamiento</p>
+      </div>
+
+      <!-- Booking Container Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+        
+        <!-- STEP 1: CABIN SELECTION -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-brand-navy tracking-wider mb-2">
+            1. Escoge una Cabaña (12 Disponibles):
+          </label>
+          <div id="cabins-carousel" class="flex gap-3 overflow-x-auto pb-2 snap-x">
+            <!-- Dynamic Cabins rendering via JS -->
+          </div>
+        </div>
+
+        <!-- SELECTED CABIN DETAIL CARD -->
+        <div id="cabin-detail-card" class="bg-brand-softGray border border-gray-200 rounded-2xl p-4 relative">
+          <!-- Dynamic Cabin Detail Loaded Here -->
+        </div>
+
+        <!-- STEP 2: DATE PICKER -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-brand-navy tracking-wider mb-2">
+            2. Selecciona Fechas de Estadía:
+          </label>
+          
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+              <label class="text-[11px] text-gray-500 font-medium block mb-1">Entrada (Check-In)</label>
+              <input type="date" id="date-checkin" onchange="validateAndRenderDates()" 
+                     class="w-full text-xs p-2.5 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-copper focus:outline-none">
+            </div>
+            <div>
+              <label class="text-[11px] text-gray-500 font-medium block mb-1">Salida (Check-Out)</label>
+              <input type="date" id="date-checkout" onchange="validateAndRenderDates()" 
+                     class="w-full text-xs p-2.5 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-copper focus:outline-none">
+            </div>
+          </div>
+
+          <!-- AVAILABILITY STATUS BOX -->
+          <div id="availability-status" class="hidden p-3 rounded-xl text-xs font-medium flex items-center gap-2">
+            <!-- Dynamic status -->
+          </div>
+        </div>
+
+        <!-- STEP 3: GUEST INFORMATION -->
+        <div class="space-y-3 pt-2 border-t border-gray-100">
+          <label class="block text-xs font-bold uppercase text-brand-navy tracking-wider">
+            3. Datos del Huésped:
+          </label>
+          
+          <div>
+            <input type="text" id="guest-name" placeholder="Nombre Completo *" 
+                   class="w-full text-xs p-3 bg-brand-softGray border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-copper focus:bg-white focus:outline-none">
+          </div>
+          <div>
+            <input type="tel" id="guest-phone" placeholder="Teléfono / WhatsApp *" 
+                   class="w-full text-xs p-3 bg-brand-softGray border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-copper focus:bg-white focus:outline-none">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Action -->
+      <div class="p-4 bg-gray-50 border-t border-gray-100 shrink-0">
+        <button id="btn-submit-booking" onclick="processBooking()" 
+                class="w-full py-3.5 bg-brand-copper hover:bg-brand-copperHover text-white font-bold rounded-2xl shadow-lg shadow-brand-copper/30 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+          <i class="fab fa-whatsapp text-lg"></i>
+          <span>Confirmar y Enviar Reserva por WhatsApp</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="modal-admin-login" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/80 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl transform scale-95 relative text-center">
+      <button onclick="closeModal('modal-admin-login')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="w-12 h-12 bg-brand-navy text-brand-copper rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl shadow-md">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h3 class="text-lg font-bold text-brand-navy serif-font">Acceso Administrador</h3>
+      <p class="text-xs text-gray-500 mb-4">Ingresa tu clave de gestión</p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input type="password" id="admin-password" placeholder="Contraseña (ej: admin123)" required
+               class="w-full text-center text-sm p-3 bg-brand-softGray border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-copper focus:bg-white focus:outline-none">
+        <button type="submit" class="w-full py-3 bg-brand-navy hover:bg-brand-darkNavy text-white font-semibold rounded-xl text-xs transition-colors shadow-md">
+          Ingresar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div id="modal-admin-panel" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/90 backdrop-blur-md opacity-0 invisible flex items-center justify-center p-2 sm:p-4">
+    <div class="modal-content bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      
+      <!-- Header -->
+      <div class="bg-brand-darkNavy text-white p-5 relative shrink-0 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-brand-copper">Gestión Interna</span>
+          <h3 class="text-lg font-bold serif-font">Panel de Administración</h3>
+        </div>
+        <button onclick="closeModal('modal-admin-panel')" class="text-white/70 hover:text-white w-8 h-8 rounded-full flex items-center justify-center bg-white/10">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex border-b border-gray-200 bg-gray-50 shrink-0">
+        <button id="admin-tab-res" onclick="switchAdminTab('reservations')" class="flex-1 py-3 text-xs font-bold text-brand-copper border-b-2 border-brand-copper bg-white">
+          <i class="fas fa-calendar-alt mr-1"></i> Reservas (<span id="admin-res-count">0</span>)
+        </button>
+        <button id="admin-tab-cabins" onclick="switchAdminTab('cabins')" class="flex-1 py-3 text-xs font-bold text-gray-500 border-b-2 border-transparent hover:text-brand-navy">
+          <i class="fas fa-tools mr-1"></i> Estado Cabañas
+        </button>
+        <button id="admin-tab-new" onclick="switchAdminTab('new')" class="flex-1 py-3 text-xs font-bold text-gray-500 border-b-2 border-transparent hover:text-brand-navy">
+          <i class="fas fa-plus-circle mr-1"></i> Bloquear Fechas
+        </button>
+      </div>
+
+      <!-- Admin Body Content -->
+      <div class="p-4 overflow-y-auto flex-1 bg-brand-softGray">
+        
+        <!-- TAB 1: RESERVATIONS LIST -->
+        <div id="admin-view-reservations" class="space-y-3">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- TAB 2: CABINS MAINTENANCE STATUS -->
+        <div id="admin-view-cabins" class="hidden space-y-2.5">
+          <p class="text-[11px] text-gray-500 mb-2">Desactiva una cabaña si está en reparación o mantenimiento para ocultarla de nuevas reservas.</p>
+          <div id="admin-cabins-list" class="space-y-2">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: MANUAL BLOCK / BOOKING -->
+        <div id="admin-view-new" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-gray-100 space-y-3">
+          <h4 class="text-xs font-bold uppercase text-brand-navy">Agregar Reserva Manual o Bloqueo</h4>
+          
+          <div>
+            <label class="text-[11px] text-gray-500 block mb-1">Cabaña</label>
+            <select id="admin-new-cabin" class="w-full text-xs p-2.5 bg-brand-softGray border border-gray-200 rounded-xl focus:outline-none focus:border-brand-copper">
+              <!-- Options via JS -->
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-gray-500 block mb-1">Entrada</label>
+              <input type="date" id="admin-new-checkin" class="w-full text-xs p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+            </div>
+            <div>
+              <label class="text-[11px] text-gray-500 block mb-1">Salida</label>
+              <input type="date" id="admin-new-checkout" class="w-full text-xs p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] text-gray-500 block mb-1">Huésped o Motivo de Bloqueo</label>
+            <input type="text" id="admin-new-guest" placeholder="Ej: Juan Pérez / Mantenimiento pintura" class="w-full text-xs p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+          </div>
+
+          <div>
+            <label class="text-[11px] text-gray-500 block mb-1">Teléfono (Opcional)</label>
+            <input type="tel" id="admin-new-phone" placeholder="Ej: +598 99..." class="w-full text-xs p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+          </div>
+
+          <button onclick="adminCreateReservation()" class="w-full py-3 bg-brand-copper hover:bg-brand-copperHover text-white font-bold rounded-xl text-xs shadow-md transition-colors">
+            Guardar en Calendario
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN EDIT RESERVATION MODAL ==================== -->
+  <div id="modal-admin-edit" class="modal-backdrop fixed inset-0 z-50 bg-brand-navy/80 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl transform scale-95 relative">
+      <button onclick="closeModal('modal-admin-edit')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+      
+      <h3 class="text-base font-bold text-brand-navy serif-font mb-3">Modificar Reserva</h3>
+      <input type="hidden" id="edit-res-index">
+      
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-gray-500 block mb-1">Cabaña</label>
+          <select id="edit-res-cabin" class="w-full p-2.5 bg-brand-softGray border border-gray-200 rounded-xl"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-gray-500 block mb-1">Entrada</label>
+            <input type="date" id="edit-res-checkin" class="w-full p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+          </div>
+          <div>
+            <label class="text-gray-500 block mb-1">Salida</label>
+            <input type="date" id="edit-res-checkout" class="w-full p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="text-gray-500 block mb-1">Huésped / Motivo</label>
+          <input type="text" id="edit-res-guest" class="w-full p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+        </div>
+        <div>
+          <label class="text-gray-500 block mb-1">Teléfono</label>
+          <input type="tel" id="edit-res-phone" class="w-full p-2.5 bg-brand-softGray border border-gray-200 rounded-xl">
+        </div>
+        <button onclick="saveEditedReservation()" class="w-full py-3 bg-brand-navy text-white font-bold rounded-xl mt-2 hover:bg-brand-darkNavy">
+          Guardar Cambios
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM ALERT/NOTIFICATION TOAST -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-brand-navy text-white px-5 py-3 rounded-2xl shadow-2xl text-xs font-medium opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 border border-brand-copper/30">
+    <i id="toast-icon" class="fas fa-info-circle text-brand-copper"></i>
+    <span id="toast-message">Notificación</span>
+  </div>
+
+  <!-- ==================== CABIN PHOTO GALLERY LIGHTBOX MODAL ==================== -->
+  <div id="modal-gallery" class="modal-backdrop fixed inset-0 z-[60] bg-brand-darkNavy/95 backdrop-blur-md opacity-0 invisible flex items-center justify-center p-4">
+    <div class="modal-content w-full max-w-lg flex flex-col items-center relative">
+      
+      <!-- Top Bar -->
+      <div class="w-full flex justify-between items-center text-white mb-3 px-1">
+        <div>
+          <h4 id="gallery-cabin-title" class="text-base font-bold serif-font text-white">Galería</h4>
+          <span id="gallery-counter" class="text-xs text-brand-copper font-semibold">1 / 1</span>
+        </div>
+        <button onclick="closeModal('modal-gallery')" class="text-white/80 hover:text-white w-9 h-9 rounded-full flex items-center justify-center bg-white/10 transition-colors">
+          <i class="fas fa-times text-base"></i>
+        </button>
+      </div>
+
+      <!-- Main Image Container -->
+      <div class="relative w-full aspect-[4/3] bg-black/50 rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex items-center justify-center">
+        <img id="gallery-main-img" src="" alt="Foto Cabaña" class="w-full h-full object-cover transition-opacity duration-300" onerror="this.src='https://placehold.co/600x450/0B192C/FFFFFF?text=Imagen+no+disponible'">
+        
+        <!-- Prev / Next Arrows -->
+        <button onclick="changeGallerySlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-navy/75 hover:bg-brand-copper text-white flex items-center justify-center shadow-lg transition-colors">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="changeGallerySlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-navy/75 hover:bg-brand-copper text-white flex items-center justify-center shadow-lg transition-colors">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Thumbnails Strip -->
+      <div id="gallery-thumbnails" class="flex gap-2 mt-4 overflow-x-auto max-w-full py-1 px-1">
+        <!-- Thumbnails rendered via JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. DATA INVENTORY FOR 12 CABINS (Con arreglo 'images' para la galería de fotos)
+    const cabinsData = [
+      { 
+        id: 1, name: "Cabaña 1 - El Mirador", capacity: "4 Personas", beds: "1 Matrimonial, 2 Simples", price: "$60 USD/noche", 
+        img: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Vista al Mar", "Parrilla", "Aire Acondicionado"] 
+      },
+      { 
+        id: 2, name: "Cabaña 2 - La Brisa", capacity: "2 Personas", beds: "1 Sommier Matrimonial", price: "$45 USD/noche", 
+        img: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Ideal Parejas", "Balcón", "WiFi Alta Velocidad"] 
+      },
+      { 
+        id: 3, name: "Cabaña 3 - Sol y Mar", capacity: "6 Personas", beds: "2 Matrimoniales, 2 Cama Cucheta", price: "$85 USD/noche", 
+        img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Familiar Amplia", "Parrilla Privada", "Estacionamiento"] 
+      },
+      { 
+        id: 4, name: "Cabaña 4 - El Pinar", capacity: "4 Personas", beds: "1 Matrimonial, 2 Simples", price: "$55 USD/noche", 
+        img: "https://images.unsplash.com/photo-1449158743715-0a90ebb6726a?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1449158743715-0a90ebb6726a?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Sombra Natural", "Cocina Completa", "Pet Friendly"] 
+      },
+      { 
+        id: 5, name: "Cabaña 5 - Costa Azul", capacity: "3 Personas", beds: "1 Matrimonial, 1 Simple", price: "$50 USD/noche", 
+        img: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Cerca de Entrada", "Smart TV", "Microondas"] 
+      },
+      { 
+        id: 6, name: "Cabaña 6 - Las Dunas", capacity: "5 Personas", beds: "1 Matrimonial, 3 Simples", price: "$70 USD/noche", 
+        img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Terraza Deck", "Cerca de la Playa", "Vajilla"] 
+      },
+      { 
+        id: 7, name: "Cabaña 7 - El Faro", capacity: "2 Personas", beds: "1 Matrimonial King", price: "$50 USD/noche", 
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Jacuzzi / Bañera", "Diseño Moderno", "Minibar"] 
+      },
+      { 
+        id: 8, name: "Cabaña 8 - Rio Chui", capacity: "Hasta 5 Personas", beds: "Equipada para 5 huéspedes", price: "$58 USD/noche", 
+        img: "https://lh3.googleusercontent.com/d/1CVZuA6WUORjYGvS84V9DjBPWvdrVkw1U",
+        images: [
+          "https://lh3.googleusercontent.com/d/1CVZuA6WUORjYGvS84V9DjBPWvdrVkw1U",
+          "https://lh3.googleusercontent.com/d/1FrCb0qsT3Q9IkD8YgKP8IuCmS82kbkTd",
+          "https://lh3.googleusercontent.com/d/1DYXQBl5kL-yi3QGa5-iHSFEyGmnCuoet",
+          "https://lh3.googleusercontent.com/d/13RpyXW2d5cN34AdcH43I6dLBbPBMTn01",
+          "https://lh3.googleusercontent.com/d/1wRXp6JM3dditwGb6dwhfesuV4-XquWa-",
+          "https://lh3.googleusercontent.com/d/16zegmzk00pnei33N0JJJKsFjldQ3idbp",
+          "https://lh3.googleusercontent.com/d/1riuBSbTsO-WLOIpGWDkl0_1MQzUvP7Xg"
+        ],
+        features: ["Luz, Agua y Gas incluidos", "Internet WiFi", "Traer sábanas y toallas"] 
+      },
+      { 
+        id: 9, name: "Cabaña 9 - La Rinconada Suite", capacity: "6 Personas", beds: "2 Matrimoniales, 2 Simples", price: "$90 USD/noche", 
+        img: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Cabaña Premium", "Chimenea", "Parrilla Grande"] 
+      },
+      { 
+        id: 10, name: "Cabaña 10 - Alvorada", capacity: "4 Personas", beds: "1 Matrimonial, 2 Simples", price: "$60 USD/noche", 
+        img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Aire Acondicionado", "Estacionamiento", "Patio"] 
+      },
+      { 
+        id: 11, name: "Cabaña 11 - Atardecer", capacity: "3 Personas", beds: "1 Matrimonial, 1 Simple", price: "$52 USD/noche", 
+        img: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Puesta del Sol", "Tranquilidad", "Equipada"] 
+      },
+      { 
+        id: 12, name: "Cabaña 12 - La Palmera", capacity: "4 Personas", beds: "1 Matrimonial, 2 Simples", price: "$58 USD/noche", 
+        img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80",
+        images: [
+          "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+        ],
+        features: ["Sombra Exterior", "Parrilla", "WiFi"] 
+      }
+    ];
+
+    // State Management
+    let selectedCabinId = 1;
+    let currentGalleryImages = [];
+    let currentGalleryIndex = 0;
+    let reservations = JSON.parse(localStorage.getItem('larinconada_reservations')) || [
+      // Pre-blocked dates for demonstration of blocked feature
+      { cabinId: 1, cabinName: "Cabaña 1 - El Mirador", checkIn: "2026-11-10", checkOut: "2026-11-15", guestName: "Reserva Demostración", guestPhone: "+59899000000" },
+      { cabinId: 2, cabinName: "Cabaña 2 - La Brisa", checkIn: "2026-11-01", checkOut: "2026-11-05", guestName: "Carlos Gómez", guestPhone: "+59899111222" }
+    ];
+    
+    // Maintenance / Blocked Cabins State (array of blocked cabin IDs)
+    let maintenanceCabins = JSON.parse(localStorage.getItem('larinconada_maintenance')) || [];
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderCabinsCarousel();
+      
+      // Select first available cabin
+      const firstAvailable = cabinsData.find(c => !maintenanceCabins.includes(c.id)) || cabinsData[0];
+      selectCabin(firstAvailable.id);
+      
+      // Set min date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('date-checkin').min = today;
+      document.getElementById('date-checkout').min = today;
+    });
+
+    // 2. MODAL CONTROLLER
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('invisible');
+        modal.classList.add('opacity-100');
+        const content = modal.querySelector('.modal-content');
+        if (content) {
+          content.classList.remove('scale-95');
+          content.classList.add('scale-100');
+        }
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('opacity-100');
+        modal.classList.add('invisible');
+        const content = modal.querySelector('.modal-content');
+        if (content) {
+          content.classList.remove('scale-100');
+          content.classList.add('scale-95');
+        }
+      }
+    }
+
+    // Close modal when clicking on backdrop
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeModal(backdrop.id);
+        }
+      });
+    });
+
+    // 3. BOOKING CAROUSEL & SELECTION
+    function renderCabinsCarousel() {
+      const container = document.getElementById('cabins-carousel');
+      container.innerHTML = cabinsData.map(cabin => {
+        const isMaintenance = maintenanceCabins.includes(cabin.id);
+        return `
+        <button onclick="selectCabin(${cabin.id})" 
+                id="cabin-item-${cabin.id}"
+                class="snap-start shrink-0 w-28 p-2 rounded-2xl border-2 text-left transition-all bg-white shadow-sm flex flex-col items-center border-gray-200 relative ${isMaintenance ? 'opacity-60' : ''}">
+          ${isMaintenance ? '<span class="absolute top-1 right-1 bg-amber-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-md shadow">Mantenim.</span>' : ''}
+          <img src="${cabin.img}" alt="${cabin.name}" class="w-20 h-16 object-cover rounded-xl mb-1.5 ${isMaintenance ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/200x150?text=Cabaña'">
+          <span class="text-[11px] font-bold text-brand-navy truncate w-full text-center">Cabaña ${cabin.id}</span>
+          <span class="text-[9px] text-brand-copper font-medium">${isMaintenance ? 'No disponible' : cabin.capacity}</span>
+        </button>
+      `}).join('');
+    }
+
+    function selectCabin(id) {
+      selectedCabinId = id;
+      const cabin = cabinsData.find(c => c.id === id);
+      const isMaintenance = maintenanceCabins.includes(id);
+
+      // Highlight active button in carousel
+      cabinsData.forEach(c => {
+        const btn = document.getElementById(`cabin-item-${c.id}`);
+        if (btn) {
+          if (c.id === id) {
+            btn.classList.remove('border-gray-200');
+            btn.classList.add('border-brand-copper', 'bg-brand-copperLight', 'shadow-md');
+          } else {
+            btn.classList.remove('border-brand-copper', 'bg-brand-copperLight', 'shadow-md');
+            btn.classList.add('border-gray-200');
+          }
+        }
+      });
+
+      // Render Cabin Detail Box
+      const detailCard = document.getElementById('cabin-detail-card');
+      const totalPhotos = cabin.images ? cabin.images.length : 1;
+      detailCard.innerHTML = `
+        <div class="flex gap-3 items-center">
+          <div onclick="openCabinGallery(${cabin.id})" class="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 shadow-sm cursor-pointer group">
+            <img src="${cabin.img}" alt="${cabin.name}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 ${isMaintenance ? 'grayscale' : ''}">
+            <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex flex-col items-center justify-center text-white">
+              <i class="fas fa-images text-sm mb-0.5"></i>
+              <span class="text-[9px] font-bold tracking-wide">${totalPhotos} fotos</span>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <h4 class="text-sm font-bold text-brand-navy truncate">${cabin.name}</h4>
+              ${isMaintenance ? '<span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full shrink-0">En Reparación</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between mt-0.5">
+              <p class="text-xs text-brand-copper font-bold">${cabin.price}</p>
+              <button onclick="openCabinGallery(${cabin.id})" class="text-[10px] font-semibold text-brand-navy hover:text-brand-copper underline flex items-center gap-1">
+                <i class="fas fa-camera text-[9px]"></i> Ver galería
+              </button>
+            </div>
+            <p class="text-[11px] text-gray-600 mt-1"><i class="fas fa-users text-gray-400 mr-1"></i> ${cabin.capacity} | ${cabin.beds}</p>
+            
+            <div class="flex flex-wrap gap-1 mt-2">
+              ${cabin.features.map(f => `
+                <span class="text-[9px] bg-white border border-gray-200 text-gray-600 px-1.5 py-0.5 rounded-md">${f}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      validateAndRenderDates();
+    }
+
+    // 3B. CABIN PHOTO GALLERY CONTROLLER
+    function openCabinGallery(cabinId) {
+      const cabin = cabinsData.find(c => c.id === cabinId);
+      if (!cabin) return;
+
+      currentGalleryImages = (cabin.images && cabin.images.length > 0) ? cabin.images : [cabin.img];
+      currentGalleryIndex = 0;
+
+      document.getElementById('gallery-cabin-title').textContent = cabin.name;
+      renderGalleryView();
+      openModal('modal-gallery');
+    }
+
+    function changeGallerySlide(step) {
+      if (currentGalleryImages.length <= 1) return;
+      currentGalleryIndex = (currentGalleryIndex + step + currentGalleryImages.length) % currentGalleryImages.length;
+      renderGalleryView();
+    }
+
+    function setGallerySlide(index) {
+      currentGalleryIndex = index;
+      renderGalleryView();
+    }
+
+    function renderGalleryView() {
+      const mainImg = document.getElementById('gallery-main-img');
+      const counter = document.getElementById('gallery-counter');
+      const thumbsContainer = document.getElementById('gallery-thumbnails');
+
+      mainImg.src = currentGalleryImages[currentGalleryIndex];
+      counter.textContent = `Foto ${currentGalleryIndex + 1} de ${currentGalleryImages.length}`;
+
+      thumbsContainer.innerHTML = currentGalleryImages.map((imgUrl, idx) => `
+        <button onclick="setGallerySlide(${idx})" 
+                class="w-14 h-12 rounded-lg overflow-hidden shrink-0 border-2 transition-all ${idx === currentGalleryIndex ? 'border-brand-copper scale-105 opacity-100' : 'border-transparent opacity-50 hover:opacity-80'}">
+          <img src="${imgUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x80?text=Foto'">
+        </button>
+      `).join('');
+    }
+
+    // 4. DATE VALIDATION & AVAILABILITY CHECKER
+    function validateAndRenderDates() {
+      const checkInInput = document.getElementById('date-checkin');
+      const checkOutInput = document.getElementById('date-checkout');
+      const statusBox = document.getElementById('availability-status');
+      const submitBtn = document.getElementById('btn-submit-booking');
+
+      // Check if cabin is blocked for maintenance
+      if (maintenanceCabins.includes(selectedCabinId)) {
+        statusBox.className = "p-3 rounded-xl text-xs font-medium bg-amber-100 text-amber-800 flex items-center gap-2 border border-amber-200";
+        statusBox.innerHTML = `<i class="fas fa-tools text-amber-600 text-sm"></i> <strong>Cabaña en mantenimiento.</strong> Temporalmente fuera de servicio.`;
+        statusBox.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      const checkIn = checkInInput.value;
+      const checkOut = checkOutInput.value;
+
+      if (!checkIn || !checkOut) {
+        statusBox.className = "p-3 rounded-xl text-xs font-medium bg-gray-100 text-gray-600 flex items-center gap-2";
+        statusBox.innerHTML = `<i class="fas fa-info-circle text-brand-copper"></i> Por favor selecciona la fecha de entrada y salida.`;
+        statusBox.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      if (new Date(checkOut) <= new Date(checkIn)) {
+        statusBox.className = "p-3 rounded-xl text-xs font-medium bg-red-100 text-red-700 flex items-center gap-2";
+        statusBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> La fecha de salida debe ser posterior a la de entrada.`;
+        statusBox.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      // Check overlap with existing reservations
+      const isOverlap = reservations.some(res => {
+        if (res.cabinId !== selectedCabinId) return false;
+        
+        const resIn = new Date(res.checkIn);
+        const resOut = new Date(res.checkOut);
+        const userIn = new Date(checkIn);
+        const userOut = new Date(checkOut);
+
+        return (userIn < resOut && userOut > resIn);
+      });
+
+      if (isOverlap) {
+        statusBox.className = "p-3 rounded-xl text-xs font-medium bg-red-100 text-red-800 flex items-center gap-2 border border-red-200";
+        statusBox.innerHTML = `<i class="fas fa-lock text-red-600 text-sm"></i> <strong>¡Fechas no disponibles!</strong> Esta cabaña ya está reservada para los días seleccionados.`;
+        statusBox.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        statusBox.className = "p-3 rounded-xl text-xs font-medium bg-emerald-100 text-emerald-800 flex items-center gap-2 border border-emerald-200";
+        statusBox.innerHTML = `<i class="fas fa-check-circle text-emerald-600 text-sm"></i> <strong>¡Disponible!</strong> Cabaña libre para las fechas seleccionadas.`;
+        statusBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    // 5. PROCESS AND SAVE RESERVATION
+    function processBooking() {
+      const checkIn = document.getElementById('date-checkin').value;
+      const checkOut = document.getElementById('date-checkout').value;
+      const name = document.getElementById('guest-name').value.trim();
+      const phone = document.getElementById('guest-phone').value.trim();
+
+      if (!checkIn || !checkOut) {
+        showToast("Por favor selecciona las fechas de reserva.");
+        return;
+      }
+
+      if (!name || !phone) {
+        showToast("Por favor completa tu nombre y número de teléfono.");
+        return;
+      }
+
+      const cabin = cabinsData.find(c => c.id === selectedCabinId);
+
+      // Lock dates in memory and local storage
+      const newReservation = {
+        cabinId: selectedCabinId,
+        cabinName: cabin.name,
+        checkIn: checkIn,
+        checkOut: checkOut,
+        guestName: name,
+        guestPhone: phone,
+        createdAt: new Date().toISOString()
+      };
+
+      reservations.push(newReservation);
+      localStorage.setItem('larinconada_reservations', JSON.stringify(reservations));
+
+      // Construct WhatsApp Message
+      const message = `Hola *La Rinconada*, deseo confirmar mi reserva:%0A%0A` +
+                      `🏠 *Alojamiento:* ${cabin.name}%0A` +
+                      `📅 *Check-In:* ${checkIn}%0A` +
+                      `📅 *Check-Out:* ${checkOut}%0A` +
+                      `👤 *Nombre:* ${name}%0A` +
+                      `📞 *Teléfono:* ${phone}%0A%0A` +
+                      `Quedo a la espera de confirmación de pago de seña. ¡Muchas gracias!`;
+
+      // Redirect to WhatsApp
+      window.open(`https://wa.me/59899380370?text=${message}`, '_blank');
+
+      showToast("¡Reserva registrada! Abriendo WhatsApp...");
+      closeModal('modal-booking');
+
+      // Reset form fields
+      document.getElementById('guest-name').value = '';
+      document.getElementById('guest-phone').value = '';
+    }
+
+    // 6. VCARD GENERATION & DOWNLOAD
+    function downloadVCard() {
+      const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Alojamiento;La Rinconada;;;
+FN:La Rinconada Alojamiento
+ORG:La Rinconada
+TITLE:Alojamiento Particular
+TEL;TYPE=CELL,VOICE:+59899380370
+ADR;TYPE=WORK,POSTAL,PARCEL:;;Rua 42, número 58 - Alvorada;Santa Vitória do Palmar;RS;96230-000;Brasil
+GEO:-33.7299377;-53.3672954
+URL:https://www.google.com/maps/place/33%C2%B043'47.8%22S+53%C2%B022'02.3%22W/@-33.7299593,-53.3672886,215m/data=!3m1!1e3!4m4!3m3!8m2!3d-33.7299377!4d-53.3672954?hl=es
+NOTE:Encuentro el hogar que estás buscando. Barra do Chui.
+END:VCARD`;
+
+      const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', 'La_Rinconada_Contacto.vcf');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("Descargando tarjeta de contacto...");
+    }
+
+    // 7. PWA TAB SWITCHER
+    function switchPwaTab(os) {
+      const iosBtn = document.getElementById('tab-btn-ios');
+      const androidBtn = document.getElementById('tab-btn-android');
+      const iosBox = document.getElementById('pwa-ios-instructions');
+      const androidBox = document.getElementById('pwa-android-instructions');
+
+      if (os === 'ios') {
+        iosBtn.className = "flex-1 py-2 text-xs font-bold text-brand-copper border-b-2 border-brand-copper";
+        androidBtn.className = "flex-1 py-2 text-xs font-bold text-gray-400 border-b-2 border-transparent";
+        iosBox.classList.remove('hidden');
+        androidBox.classList.add('hidden');
+      } else {
+        androidBtn.className = "flex-1 py-2 text-xs font-bold text-brand-copper border-b-2 border-brand-copper";
+        iosBtn.className = "flex-1 py-2 text-xs font-bold text-gray-400 border-b-2 border-transparent";
+        androidBox.classList.remove('hidden');
+        iosBox.classList.add('hidden');
+      }
+    }
+
+    // 8. TOAST NOTIFICATION HELPER
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // ==========================================
+    // 9. ADMIN PANEL LOGIC & MANAGEMENT
+    // ==========================================
+    const ADMIN_PASS = "admin123"; // Clave por defecto
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('admin-password').value;
+      if (inputPass === ADMIN_PASS) {
+        document.getElementById('admin-password').value = '';
+        closeModal('modal-admin-login');
+        openAdminDashboard();
+      } else {
+        showToast("Contraseña incorrecta");
+      }
+    }
+
+    function openAdminDashboard() {
+      populateCabinSelects();
+      renderAdminReservations();
+      renderAdminCabinsStatus();
+      switchAdminTab('reservations');
+      openModal('modal-admin-panel');
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['reservations', 'cabins', 'new'];
+      const btnMap = {
+        reservations: document.getElementById('admin-tab-res'),
+        cabins: document.getElementById('admin-tab-cabins'),
+        new: document.getElementById('admin-tab-new')
+      };
+
+      tabs.forEach(t => {
+        const view = document.getElementById(`admin-view-${t}`);
+        const btn = btnMap[t];
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = "flex-1 py-3 text-xs font-bold text-brand-copper border-b-2 border-brand-copper bg-white";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "flex-1 py-3 text-xs font-bold text-gray-500 border-b-2 border-transparent hover:text-brand-navy";
+        }
+      });
+    }
+
+    function populateCabinSelects() {
+      const optionsHtml = cabinsData.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      document.getElementById('admin-new-cabin').innerHTML = optionsHtml;
+      document.getElementById('edit-res-cabin').innerHTML = optionsHtml;
+    }
+
+    // Render list of all reservations with Edit & Delete controls
+    function renderAdminReservations() {
+      const container = document.getElementById('admin-res-count');
+      container.textContent = reservations.length;
+      const list = document.getElementById('admin-view-reservations');
+
+      if (reservations.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-gray-400 text-xs">No hay reservas registradas actualmente.</div>`;
+        return;
+      }
+
+      // Sort by check-in date ascending
+      const sortedWithIndex = reservations.map((r, idx) => ({ ...r, originalIndex: idx }))
+                                          .sort((a, b) => new Date(a.checkIn) - new Date(b.checkIn));
+
+      list.innerHTML = sortedWithIndex.map(res => {
+        const cabin = cabinsData.find(c => c.id === Number(res.cabinId));
+        const cabinTitle = cabin ? cabin.name : `Cabaña ${res.cabinId}`;
+        return `
+          <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-200 flex flex-col gap-2">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-copper bg-brand-copperLight px-2 py-0.5 rounded-md">${cabinTitle}</span>
+                <h5 class="text-sm font-bold text-brand-navy mt-1">${res.guestName || 'Sin nombre'}</h5>
+                ${res.guestPhone ? `<p class="text-[11px] text-gray-500"><i class="fas fa-phone-alt text-[9px] mr-1"></i>${res.guestPhone}</p>` : ''}
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="openEditReservation(${res.originalIndex})" title="Editar" class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 flex items-center justify-center transition-colors">
+                  <i class="fas fa-edit text-xs"></i>
+                </button>
+                <button onclick="deleteReservation(${res.originalIndex})" title="Eliminar / Cancelar" class="w-8 h-8 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center transition-colors">
+                  <i class="fas fa-trash-alt text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-2 border-t border-gray-100 text-[11px] text-gray-600 font-medium">
+              <span><i class="fas fa-sign-in-alt text-emerald-600 mr-1"></i> ${res.checkIn}</span>
+              <span><i class="fas fa-sign-out-alt text-red-500 mr-1"></i> ${res.checkOut}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Delete / Cancel Reservation
+    function deleteReservation(index) {
+      reservations.splice(index, 1);
+      localStorage.setItem('larinconada_reservations', JSON.stringify(reservations));
+      renderAdminReservations();
+      validateAndRenderDates();
+      showToast("Reserva eliminada. Fechas liberadas.");
+    }
+
+    // Open Edit Reservation Modal
+    function openEditReservation(index) {
+      const res = reservations[index];
+      document.getElementById('edit-res-index').value = index;
+      document.getElementById('edit-res-cabin').value = res.cabinId;
+      document.getElementById('edit-res-checkin').value = res.checkIn;
+      document.getElementById('edit-res-checkout').value = res.checkOut;
+      document.getElementById('edit-res-guest').value = res.guestName || '';
+      document.getElementById('edit-res-phone').value = res.guestPhone || '';
+      openModal('modal-admin-edit');
+    }
+
+    // Save Edited Reservation
+    function saveEditedReservation() {
+      const index = Number(document.getElementById('edit-res-index').value);
+      const cabinId = Number(document.getElementById('edit-res-cabin').value);
+      const checkIn = document.getElementById('edit-res-checkin').value;
+      const checkOut = document.getElementById('edit-res-checkout').value;
+      const guestName = document.getElementById('edit-res-guest').value.trim();
+      const guestPhone = document.getElementById('edit-res-phone').value.trim();
+
+      if (!checkIn || !checkOut || new Date(checkOut) <= new Date(checkIn)) {
+        showToast("Verifica que las fechas sean válidas.");
+        return;
+      }
+
+      const cabin = cabinsData.find(c => c.id === cabinId);
+      reservations[index] = {
+        ...reservations[index],
+        cabinId,
+        cabinName: cabin.name,
+        checkIn,
+        checkOut,
+        guestName: guestName || 'Huésped',
+        guestPhone
+      };
+
+      localStorage.setItem('larinconada_reservations', JSON.stringify(reservations));
+      closeModal('modal-admin-edit');
+      renderAdminReservations();
+      validateAndRenderDates();
+      showToast("Reserva actualizada correctamente.");
+    }
+
+    // Create Manual Reservation / Block Dates
+    function adminCreateReservation() {
+      const cabinId = Number(document.getElementById('admin-new-cabin').value);
+      const checkIn = document.getElementById('admin-new-checkin').value;
+      const checkOut = document.getElementById('admin-new-checkout').value;
+      const guestName = document.getElementById('admin-new-guest').value.trim() || "Bloqueo Administrativo";
+      const guestPhone = document.getElementById('admin-new-phone').value.trim();
+
+      if (!checkIn || !checkOut || new Date(checkOut) <= new Date(checkIn)) {
+        showToast("Selecciona fechas de entrada y salida válidas.");
+        return;
+      }
+
+      const cabin = cabinsData.find(c => c.id === cabinId);
+      reservations.push({
+        cabinId,
+        cabinName: cabin.name,
+        checkIn,
+        checkOut,
+        guestName,
+        guestPhone,
+        createdAt: new Date().toISOString()
+      });
+
+      localStorage.setItem('larinconada_reservations', JSON.stringify(reservations));
+      
+      // Clear form
+      document.getElementById('admin-new-checkin').value = '';
+      document.getElementById('admin-new-checkout').value = '';
+      document.getElementById('admin-new-guest').value = '';
+      document.getElementById('admin-new-phone').value = '';
+
+      renderAdminReservations();
+      validateAndRenderDates();
+      switchAdminTab('reservations');
+      showToast("Fechas bloqueadas / reservadas.");
+    }
+
+    // Render Cabin Maintenance Toggles
+    function renderAdminCabinsStatus() {
+      const container = document.getElementById('admin-cabins-list');
+      container.innerHTML = cabinsData.map(cabin => {
+        const isBlocked = maintenanceCabins.includes(cabin.id);
+        return `
+          <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="${cabin.img}" class="w-10 h-10 rounded-lg object-cover ${isBlocked ? 'grayscale opacity-60' : ''}">
+              <div>
+                <h5 class="text-xs font-bold text-brand-navy">${cabin.name}</h5>
+                <span class="text-[10px] font-semibold ${isBlocked ? 'text-amber-600' : 'text-emerald-600'}">
+                  ${isBlocked ? '<i class="fas fa-tools mr-1"></i>En Reparación / Bloqueada' : '<i class="fas fa-check-circle mr-1"></i>Operativa'}
+                </span>
+              </div>
+            </div>
+            <button onclick="toggleCabinMaintenance(${cabin.id})" 
+                    class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${isBlocked ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}">
+              ${isBlocked ? 'Habilitar' : 'Bloquear'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Toggle Cabin Maintenance State
+    function toggleCabinMaintenance(cabinId) {
+      if (maintenanceCabins.includes(cabinId)) {
+        maintenanceCabins = maintenanceCabins.filter(id => id !== cabinId);
+        showToast(`Cabaña ${cabinId} habilitada para reservas.`);
+      } else {
+        maintenanceCabins.push(cabinId);
+        showToast(`Cabaña ${cabinId} marcada en reparación.`);
+      }
+      localStorage.setItem('larinconada_maintenance', JSON.stringify(maintenanceCabins));
+      renderAdminCabinsStatus();
+      renderCabinsCarousel();
+      selectCabin(selectedCabinId);
+    }
+  </script>
+</body>
+</html>
